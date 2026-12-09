@@ -17,7 +17,7 @@ pipeline {
                     docker rm -f test-$IMAGE || true
                     docker run -d --name test-$IMAGE $IMAGE:latest
                     sleep 5
-                    docker exec test-$IMAGE wget -qO- http://localhost/health
+                    docker exec test-$IMAGE wget -qO- http://127.0.0.1/health
                 '''
             }
         }
