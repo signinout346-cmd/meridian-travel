@@ -15,9 +15,9 @@ pipeline {
             steps {
                 sh '''
                     docker rm -f test-$IMAGE || true
-                    docker run -d --name test-$IMAGE -p 8089:80 $IMAGE:latest
+                    docker run -d --name test-$IMAGE $IMAGE:latest
                     sleep 5
-                    curl -f http://localhost:8089/health
+                    docker exec test-$IMAGE wget -qO- http://localhost/health
                 '''
             }
         }
