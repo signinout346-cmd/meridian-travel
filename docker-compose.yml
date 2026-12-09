@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: meridian:latest
+    container_name: meridian
+    ports:
+      - "${HOST_PORT:-80}:80"
+    restart: unless-stopped
